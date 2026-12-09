@@ -1,5 +1,7 @@
 ## Hi, I'm Fangxin
 
+English | [中文](https://github.com/fannshinnmiinndexi-hub/fannshinnmiinndexi-hub/blob/main/README.zh.md)
+
 I build tools for working with AI agents, and music software for my own songs. I decide what to make and how it should feel; Claude Code writes most of the code, and I test it until it's right.
 
 **Agent tools**
