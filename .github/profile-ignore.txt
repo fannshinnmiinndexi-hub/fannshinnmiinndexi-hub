@@ -1,0 +1,2 @@
+# Repos that sync_profile.py must not add to the profile, one name per line.
+# To take a repo off the profile for good: delete its lines from the READMEs and write its name here.

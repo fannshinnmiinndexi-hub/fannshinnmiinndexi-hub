@@ -1,0 +1,34 @@
+name: Sync profile
+
+# Adds new public repos to README.md and README.zh.md. See .github/scripts/sync_profile.py.
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day, 09:17 in China
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync-profile
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add new repos
+        run: python3 .github/scripts/sync_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if something changed
+        run: |
+          git diff --quiet -- README.md README.zh.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync profile with new repos" -- README.md README.zh.md
+          git push
+      # Fails, so GitHub can notify, while a repo has no Chinese README or no description.
+      - name: Check the repos
+        run: python3 .github/scripts/sync_profile.py --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
